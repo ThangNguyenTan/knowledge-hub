@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & generated briefs
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.json
+data/*.md
+data/owa-profile/
+data/owa-session-cache.json
+data/service.pid
+data/service.log
+
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

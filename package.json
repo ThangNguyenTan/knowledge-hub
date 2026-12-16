@@ -1,0 +1,48 @@
+{
+  "name": "todaybrief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n api,web -c cyan,yellow \"tsx watch --exclude data/** server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch --exclude data/** server/index.ts",
+    "dev:web": "vite",
+    "start": "node --import tsx server/index.ts --serve-ui",
+    "service:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service-install.ps1",
+    "service:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service-status.ps1",
+    "service:restart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service-install.ps1",
+    "service:uninstall": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service-uninstall.ps1",
+    "sync": "tsx server/cli/sync.ts",
+    "brief": "tsx server/cli/brief.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "harness": "node scripts/harness-check.mjs",
+    "check": "npm run harness && npm run typecheck && npm test && npm run build",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "dotenv": "^16.4.7",
+    "hono": "^4.7.10",
+    "lucide-react": "^0.475.0",
+    "playwright-core": "^1.65.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

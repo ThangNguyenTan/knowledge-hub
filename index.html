@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodayBrief — Daily Work Knowledge Hub</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('todaybrief_theme_v2') || 'notion';
+          var resolved =
+            t === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'notion-dark'
+                : 'notion'
+              : t;
+          var darkThemes = {
+            'notion-dark': true,
+            obsidian: true,
+            nord: true,
+            'catppuccin-mocha': true,
+            'tokyo-night': true,
+            'gruvbox-dark': true,
+            'github-dark': true,
+            'rose-pine': true,
+          };
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.colorScheme = darkThemes[resolved] ? 'dark' : 'light';
+          var accent = localStorage.getItem('todaybrief_accent');
+          if (accent && accent !== 'default') {
+            document.documentElement.dataset.accent = accent;
+          }
+          var density = localStorage.getItem('todaybrief_density') || 'compact';
+          document.documentElement.dataset.density = density;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--tb-canvas)] text-[var(--tb-ink)] antialiased selection:bg-[var(--tb-accent-tint)] selection:text-[var(--tb-ink)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
