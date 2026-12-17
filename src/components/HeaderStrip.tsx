@@ -2,6 +2,7 @@ import { Cpu, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { RefObject } from 'react';
 import type { SyncSchedule } from '../../shared/types.js';
 import type { AccentId, DensityId, ThemeId } from '../lib/themes.js';
+import { BrandMark } from './BrandMark.js';
 import { ButtonGroup } from './ButtonGroup.js';
 import { SyncSchedulePopover } from './SyncSchedulePopover.js';
 import { ThemeSwitcher } from './ThemeSwitcher.js';
@@ -69,12 +70,7 @@ export function HeaderStrip({
         {/* TopNav startContent: Brand & active context */}
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="flex shrink-0 items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--tb-ink)] text-[12px] font-bold tracking-tight text-[var(--tb-invert-ink)]"
-            >
-              T
-            </span>
+            <BrandMark className="h-6 w-6 shrink-0" />
             <span className="text-[15px] font-bold tracking-[-0.02em] text-[var(--tb-ink)]">
               TodayBrief
             </span>
