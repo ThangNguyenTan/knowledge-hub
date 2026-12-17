@@ -1,4 +1,5 @@
 import { displayIdFromCanonical } from './canonical.js';
+import { mapJiraStatusToUserState } from './jira-meta.js';
 import {
   type BriefBuckets,
   type Bucket,
@@ -161,12 +162,19 @@ export function scoreWorkItem(item: WorkItem, now: Date = new Date()): ScoredIte
     reasons.push('Direct @mention');
   }
 
-  // +60 (Active Sprint Execution): Jira assigned to me in In Progress / Selected for Development
+  // +60 (Active Sprint Execution): Jira assigned to me in an active sprint (non-done, non-waiting),
+  // or explicitly in In Progress / Selected for Development when sprint metadata is unavailable
+  const isJiraDoneStatus =
+    mapJiraStatusToUserState(item.status, meta.statusCategory) === 'done';
+  const isJiraWaitingStatus = WAITING_STATUSES.has(statusLower);
+  const isExplicitActiveStatus =
+    statusLower === 'in progress' || statusLower === 'selected for development';
   if (
     item.source === 'jira' &&
     item.role === 'assignee' &&
-    (statusLower === 'in progress' || statusLower === 'selected for development') &&
-    meta.sprintActive !== false
+    !isJiraDoneStatus &&
+    !isJiraWaitingStatus &&
+    (meta.sprintActive === true || (meta.sprintActive !== false && isExplicitActiveStatus))
   ) {
     score += 60;
     reasons.push('Active Sprint');
